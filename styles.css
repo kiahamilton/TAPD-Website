@@ -166,3 +166,21 @@
   .editorial-hero h1{font-size:min(clamp(34px,5vw,42px),10.5cqi)}
  }
 }
+
+/* V39 preview: balance the original photographs and headline on wide displays.
+   Preserve the mobile/tablet composition and all four slide assets. */
+@media(min-width:1200px){
+ .editorial-grid.wrap{
+  max-width:1800px;
+  aspect-ratio:auto;
+  height:max(var(--hero-copy-height,0px),clamp(410px,41vw,640px));
+ }
+ .editorial-photo img{
+  width:min(100%,calc(clamp(410px,41vw,640px) * 1.962));
+  height:auto;
+  object-position:right bottom;
+ }
+ .editorial-controls.wrap{
+  padding-left:calc(max(0px,(100vw - 1800px)/2) + clamp(38px,2.5vw,64px));
+ }
+}
