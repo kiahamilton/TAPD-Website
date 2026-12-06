@@ -212,7 +212,7 @@
  .editorial-copy{width:min(1100px,calc(64% - var(--hero-gutter)));}
  .editorial-hero h1{font-size:clamp(68px,5.75vw,116px);line-height:1.02;letter-spacing:-.02em;margin-bottom:clamp(18px,1.65vw,30px);}
  @supports(font-size:1cqi){.editorial-hero h1{font-size:min(clamp(68px,5.75vw,116px),10.5cqi);}}
- .editorial-copy .eyebrow{font-size:clamp(12px,.82vw,17px);margin-bottom:clamp(16px,1.2vw,24px);}
+ .editorial-copy .eyebrow{font-size:11px;margin-bottom:clamp(16px,1.2vw,24px);}
  .editorial-copy .lead{font-size:clamp(18px,1.18vw,24px);max-width:min(640px,90%);margin-bottom:clamp(22px,1.6vw,34px);}
  .editorial-copy .actions .btn{font-size:clamp(15px,.95vw,19px);min-height:clamp(48px,3vw,62px);padding-inline:clamp(20px,1.45vw,30px);}
 }
