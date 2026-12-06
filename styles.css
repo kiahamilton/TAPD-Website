@@ -238,3 +238,13 @@
 .contact-prompt p{margin:0;color:var(--muted);line-height:1.5}
 .contact-prompt .btn{flex-shrink:0;white-space:nowrap}
 @media(max-width:600px){.contact-prompt{align-items:flex-start;flex-direction:column;gap:16px;padding:20px;margin-top:24px}}
+
+/* V48: consistent page-end instructor inquiry call-to-action. */
+.instructor-contact-section{padding:0 0 58px;background:var(--paper)}
+.instructor-contact-section .contact-prompt{margin-top:0}
+.page:has(>.instructor-contact-section)>.section:nth-last-child(2){padding-bottom:36px}
+.page:has(>.instructor-contact-section)>.section.dark:nth-last-child(2){padding-bottom:58px}
+.section.dark+.instructor-contact-section{padding-top:36px}
+@media(min-width:850px){.instructor-contact-section{padding-bottom:76px}}
+@media(max-width:600px){.instructor-contact-section{padding-bottom:36px}.page:has(>.instructor-contact-section)>.section:nth-last-child(2){padding-bottom:24px}}
+.footer-v32 .contact-block a.contact-page.btn{display:inline-flex;color:#fff;text-decoration:none;margin-top:14px;min-height:44px;font-size:14px;overflow-wrap:normal}
