@@ -248,3 +248,13 @@
 @media(min-width:850px){.instructor-contact-section{padding-bottom:76px}}
 @media(max-width:600px){.instructor-contact-section{padding-bottom:36px}.page:has(>.instructor-contact-section)>.section:nth-last-child(2){padding-bottom:24px}}
 .footer-v32 .contact-block a.contact-page.btn{display:inline-flex;color:#fff;text-decoration:none;margin-top:14px;min-height:44px;font-size:14px;overflow-wrap:normal}
+
+/* Footer social links — approved preview */
+.footer-v32 .strip{align-items:flex-start}
+.footer-v32 .logo{flex-shrink:0}
+.footer-v32 nav.social-links{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.footer-v32 .social-links a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #626367;border-radius:50%;color:#fff;text-decoration:none;transition:background .18s,border-color .18s}
+.footer-v32 .social-links svg{width:20px;height:20px;display:block}
+.footer-v32 .social-links a:hover{background:#c61d2d;border-color:#c61d2d}
+.footer-v32 .social-links a:focus-visible{outline:3px solid #ff6570;outline-offset:3px}
+@media(max-width:540px){.footer-v32 nav.social-links{justify-content:flex-start}}
