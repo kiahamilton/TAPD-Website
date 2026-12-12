@@ -258,3 +258,13 @@
 .footer-v32 .social-links a:hover{background:#c61d2d;border-color:#c61d2d}
 .footer-v32 .social-links a:focus-visible{outline:3px solid #ff6570;outline-offset:3px}
 @media(max-width:540px){.footer-v32 nav.social-links{justify-content:flex-start}}
+
+/* Mobile hero: retain the complete photograph and soften the visible photo edges. */
+@media(max-width:649px){
+ .editorial-photo{background:#18191b;aspect-ratio:1.77;isolation:isolate}
+ .editorial-photo img{inset:0;width:100%;max-width:100%;height:100%;object-fit:contain;object-position:center center;margin:0;transform:none}
+ .editorial-photo:after{
+  display:block!important;content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#18191b 0%,rgba(24,25,27,.72) 2.5%,rgba(24,25,27,.22) 7%,transparent 14%),linear-gradient(180deg,#18191b 0%,rgba(24,25,27,.35) 3%,transparent 10%);
+ }
+}
