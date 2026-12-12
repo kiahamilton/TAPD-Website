@@ -274,3 +274,13 @@
  /* Range experiences: preserve the warm background and instructor. */
  .editorial-photo img[src$="tapd-hero-v51-04.png"]{object-position:100% 50%}
 }
+
+/* Center the stacked footer on phones; keep tablet and desktop layouts intact. */
+@media(max-width:540px){
+ .footer.footer-v32{text-align:center}
+ .footer-v32 .strip,.footer-v32 .bottom{align-items:center}
+ .footer-v32 .logo{margin-inline:auto}
+ .footer-v32 .tag,.footer-v32 nav.group,.footer-v32 .contact-block,.footer-v32 .bottom{text-align:center}
+ .footer-v32 nav.social-links{justify-content:center}
+ .footer-v32 .contact-block a.contact-page.btn{margin-inline:auto}
+}
