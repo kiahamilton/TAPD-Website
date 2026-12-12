@@ -288,3 +288,22 @@
 /* Approved transparent owner portrait; preserve gallery and slideshow images. */
 .feature-portrait[src$="damon-owner-portrait-transparent.png"]{object-fit:contain;object-position:center bottom;background:transparent;box-shadow:none;border:0}
 .contact-info img[src$="damon-owner-portrait-transparent.png"]{object-fit:contain;object-position:center bottom;background:transparent;box-shadow:none;border:0;width:100%;height:auto;aspect-ratio:auto;max-width:230px}
+
+/* Owner portraits: anchor the cutout to the section edge on wide screens,
+   and to a black editorial baseline on phones. */
+@media(min-width:650px){
+ .section:has(>.feature-grid>.feature-portrait[src$="damon-owner-portrait-transparent.png"]),
+ .section:has(>.cols>.contact-info>img[src$="damon-owner-portrait-transparent.png"]){padding-bottom:0}
+ .feature-grid:has(>.feature-portrait[src$="damon-owner-portrait-transparent.png"]){align-items:stretch}
+ .feature-grid>.feature-portrait[src$="damon-owner-portrait-transparent.png"]{align-self:end;width:100%;height:auto;aspect-ratio:auto;max-height:none;margin:0}
+ .feature-grid:has(>.feature-portrait[src$="damon-owner-portrait-transparent.png"])>div{align-self:center;padding-bottom:48px}
+ .cols:has(>.contact-info>img[src$="damon-owner-portrait-transparent.png"]){align-items:stretch}
+ .contact-info:has(>img[src$="damon-owner-portrait-transparent.png"]){display:flex;flex-direction:column}
+ .contact-info>img[src$="damon-owner-portrait-transparent.png"]{width:100%;max-width:none;height:auto;margin:auto 0 0;align-self:center}
+ .cols:has(>.contact-info>img[src$="damon-owner-portrait-transparent.png"])>.form{align-self:start;margin-bottom:48px}
+}
+@media(max-width:649px){
+ .feature-grid>.feature-portrait[src$="damon-owner-portrait-transparent.png"],
+ .contact-info>img[src$="damon-owner-portrait-transparent.png"]{width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center bottom;border-bottom:2px solid #17181a;padding:0;margin:0}
+ .contact-info>img[src$="damon-owner-portrait-transparent.png"]{margin-top:24px}
+}
