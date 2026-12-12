@@ -259,12 +259,18 @@
 .footer-v32 .social-links a:focus-visible{outline:3px solid #ff6570;outline-offset:3px}
 @media(max-width:540px){.footer-v32 nav.social-links{justify-content:flex-start}}
 
-/* Mobile hero: retain the complete photograph and soften the visible photo edges. */
+/* Mobile-only photo framing: remove desktop headline space, retain the original pixels.
+   A consistent 6:5 frame prevents slideshow layout jumps. */
 @media(max-width:649px){
- .editorial-photo{background:#18191b;aspect-ratio:1.77;isolation:isolate}
- .editorial-photo img{inset:0;width:100%;max-width:100%;height:100%;object-fit:contain;object-position:center center;margin:0;transform:none}
- .editorial-photo:after{
-  display:block!important;content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,#18191b 0%,rgba(24,25,27,.72) 2.5%,rgba(24,25,27,.22) 7%,transparent 14%),linear-gradient(180deg,#18191b 0%,rgba(24,25,27,.35) 3%,transparent 10%);
- }
+ .editorial-photo{background:#18191b;aspect-ratio:6/5;isolation:isolate}
+ .editorial-photo img{position:absolute;inset:0;width:100%;max-width:100%;height:100%;object-fit:cover;object-position:100% 50%;margin:0;transform:none}
+ .editorial-photo:after{display:none!important}
+ /* Training: retain the classroom board and instructor. */
+ .editorial-photo img[src$="tapd-hero-v40-01.webp"]{object-position:100% 50%}
+ /* Private events: keep the foreground and face in frame. */
+ .editorial-photo img[src$="tapd-hero-v50-02.png"]{object-position:78% 50%}
+ /* Skill development: prioritize the instructor and preserve the source height. */
+ .editorial-photo img[src$="tapd-hero-v52-03.png"]{object-position:100% 50%}
+ /* Range experiences: preserve the warm background and instructor. */
+ .editorial-photo img[src$="tapd-hero-v51-04.png"]{object-position:100% 50%}
 }
