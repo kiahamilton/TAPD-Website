@@ -284,3 +284,7 @@
  .footer-v32 nav.social-links{justify-content:center}
  .footer-v32 .contact-block a.contact-page.btn{margin-inline:auto}
 }
+
+/* Approved transparent owner portrait; preserve gallery and slideshow images. */
+.feature-portrait[src$="damon-owner-portrait-transparent.png"]{object-fit:contain;object-position:center bottom;background:transparent;box-shadow:none;border:0}
+.contact-info img[src$="damon-owner-portrait-transparent.png"]{object-fit:contain;object-position:center bottom;background:transparent;box-shadow:none;border:0;width:100%;height:auto;aspect-ratio:auto;max-width:230px}
