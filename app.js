@@ -116,7 +116,7 @@ function training(){return pageHead('Training & Classes','Explore our courses, p
 .foundations .eyebrow{margin:0 0 8px;color:#802729}
 .foundations h3{font-size:clamp(25px,2.6vw,36px);line-height:1.08;letter-spacing:-.04em;margin:0 0 8px}
 .foundations p{font-size:16px;line-height:1.5;color:var(--muted);margin:0;max-width:68ch}
-.found-action{flex:none;text-align:center}.estimate{font-size:15px;margin-bottom:10px}.estimate:before{content:"Proposed price";display:block;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;color:#802729}.estimate strong{font-size:25px;letter-spacing:-1px}
+.found-action{flex:none;text-align:center}.estimate{font-size:15px;margin-bottom:10px}.estimate:before{content:"Estimated program cost";display:block;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;color:#802729}.estimate strong{font-size:25px;letter-spacing:-1px}
 .found-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;border-top:1px solid var(--line);margin-top:22px;padding:22px 0}
 .found-grid b{color:#802729;font-size:12px;letter-spacing:.1em}.found-grid h4{font-size:19px;margin:3px 0 6px;line-height:1.25}
 .found-bottom{border-top:1px solid var(--line);padding-top:16px}.found-bottom p{font-size:14px}.found-bottom a{flex:none;margin:0}
@@ -125,7 +125,7 @@ function training(){return pageHead('Training & Classes','Explore our courses, p
 <div class="found-row"><div><div class="eyebrow">New student program</div>
 <h3 id="found-title">TAP’D Foundations Program</h3>
 <p>One package for new students includes a 16-hour Illinois concealed carry course, four private range lessons, a handgun care class and an in-home planning visit.</p></div>
-<div class="found-action"><div class="estimate"><strong>$665</strong> per student</div>
+<div class="found-action"><div class="estimate"><strong>$665</strong> per student<span style="display:block;font-size:12px;color:var(--muted);margin-top:4px">Consult the instructor for final pricing.</span></div>
 <button class="btn" type="button" aria-expanded="false" aria-controls="found-info" id="found-toggle">See what’s included <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></span></button></div></div>
 <div id="found-info" hidden><div class="found-grid">
 <div><b>16 HOURS</b><h4>Illinois concealed carry course</h4><p>Initial training for Illinois Concealed Carry License applicants.</p></div>
