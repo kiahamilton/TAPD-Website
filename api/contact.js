@@ -1,5 +1,6 @@
 const { createHash } = require('node:crypto');
 const allowedInterests = new Set([
+ 'TAP’D Foundations Program (Beginners)',
  'Illinois CCL initial training','Illinois CCL renewal training',
  'Developing a personal and home protection plan','Defensive shooting fundamentals',
  'Basic handgun cleaning and maintenance','Private basic shooting lessons',
