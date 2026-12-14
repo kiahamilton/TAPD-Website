@@ -336,3 +336,6 @@
 
 /* Allow the introductory FOID/CCL comparison to use the full content width. */
 .licensing-redesign > .section:first-child > .wrap > .lic-intro{max-width:none;width:100%}
+
+/* FAQ page: separate the class policies from the closing instructor contact card. */
+.section[aria-labelledby="class-policy-faq-title"] + .instructor-contact-section{padding-top:clamp(36px,4.5vw,64px)}
