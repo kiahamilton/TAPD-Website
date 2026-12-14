@@ -333,3 +333,6 @@
 /* Keep CCL initial and renewal durations grouped in the course overview. */
 .licensing-redesign .lic-duration{flex-direction:column;align-items:flex-start;gap:14px}.licensing-redesign .lic-duration-item{display:flex;align-items:center;gap:12px}.licensing-redesign .lic-duration-item strong{font-size:48px;min-width:55px;text-align:right}.licensing-redesign .lic-duration-item+.lic-duration-item{border-top:1px solid var(--line);padding-top:14px;width:100%}
 @media(max-width:740px){.licensing-redesign .lic-duration{flex-direction:row;flex-wrap:wrap;gap:16px 24px}.licensing-redesign .lic-duration-item strong{font-size:42px;min-width:0}.licensing-redesign .lic-duration-item+.lic-duration-item{border-top:0;padding-top:0;width:auto}}
+
+/* Allow the introductory FOID/CCL comparison to use the full content width. */
+.licensing-redesign > .section:first-child > .wrap > .lic-intro{max-width:none;width:100%}
