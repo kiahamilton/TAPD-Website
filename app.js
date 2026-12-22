@@ -63,14 +63,34 @@ const scheduledClasses = [{
 },{
   title:'Illinois 16-Hour Concealed Carry',
   start:'2027-01-09T10:00:00-06:00',
+  sessions:[{start:'2027-01-09T10:00:00-06:00',end:'2027-01-09T18:00:00-06:00'},{start:'2027-01-10T10:00:00-06:00',end:'2027-01-10T18:00:00-06:00'}],
   description:'Saturday · 10:00 AM · Chicago, IL · 16 hours · USCCA listed price: $230',
   url:'https://www.usconcealedcarry.com/firearms-training/instructors/illinois-instructors/tactical-accuracy-precision-defensive-training-llc-2049863/class-chicago-il-illinois-16hr-concealed-carry-02345/'
 }];
 
 const chicagoDate = (date,options)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',...options}).format(new Date(date));
+// Every 16-hour listing must contain both source-verified sessions. Never infer the second date.
+const is16Hour=c=>/\b16\s*[- ]?\s*(?:hour|hr)\b/i.test(c.title);
+const calendarDay=date=>Date.UTC(+chicagoDate(date,{year:'numeric'}),+chicagoDate(date,{month:'numeric'})-1,+chicagoDate(date,{day:'numeric'}));
+const validSessions=c=>{
+ if(!Array.isArray(c.sessions)||c.sessions.length!==2)return null;
+ const list=[...c.sessions].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+ if(!list.every(x=>Number.isFinite(Date.parse(x.start))&&Number.isFinite(Date.parse(x.end))&&Date.parse(x.end)>Date.parse(x.start)))return null;
+ if(calendarDay(list[0].start)===calendarDay(list[1].start)||Date.parse(list[0].start)!==Date.parse(c.start))return null;
+ return list;
+};
+const sessionTime=x=>chicagoDate(x.start,{hour:'numeric',minute:'2-digit'})+'–'+chicagoDate(x.end,{hour:'numeric',minute:'2-digit'});
+function twoDayDisplay(sessions){
+ const [a,b]=sessions.map(x=>x.start),sameMonth=chicagoDate(a,{month:'numeric',year:'numeric'})===chicagoDate(b,{month:'numeric',year:'numeric'}),consecutive=calendarDay(b)-calendarDay(a)===86400000,sep=consecutive?'–':' & ';
+ const year=d=>chicagoDate(d,{year:'numeric'}),month=d=>chicagoDate(d,{month:'short'}).toUpperCase(),day=d=>chicagoDate(d,{day:'2-digit'}),weekday=d=>chicagoDate(d,{weekday:'short'}).toUpperCase();
+ const dates=sessions.map(x=>chicagoDate(x.start,{weekday:'long',month:'long',day:'numeric',year:'numeric'})).join(' and ');
+ const calendar=sameMonth?`<span class="up-month">${month(a)}</span><b>${day(a)}${sep}${day(b)}</b><span class="up-weekday">${weekday(a)}${consecutive?'–':' & '}${weekday(b)} · ${year(a)}</span>`:`<span class="up-month">${month(a)} ${day(a)} · ${year(a)}</span><span class="up-date-join">${consecutive?'to':'&'}</span><span class="up-month">${month(b)} ${day(b)} · ${year(b)}</span>`;
+ const times=sessions.map(sessionTime),timeLine=consecutive&&times[0]===times[1]?`<p>${chicagoDate(a,{weekday:'long'})} &amp; ${chicagoDate(b,{weekday:'long'})} · ${times[0]}</p>`:`<p>${chicagoDate(a,{month:'short',day:'numeric'})} · ${times[0]}</p><p>${chicagoDate(b,{month:'short',day:'numeric'})} · ${times[1]}</p>`;
+ return {calendar:`<div class="up-cal up-cal-multi" role="group" aria-label="${dates}">${calendar}</div>`,details:`<p class="up-attendance">Two-day course · Both days required</p>${timeLine}`};
+}
 const scheduleArrow='<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 function upcomingClasses(home,now=Date.now()){
- const active=scheduledClasses.filter(c=>Date.parse(c.cutoff||c.start)>now).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+ const active=scheduledClasses.filter(c=>Date.parse(c.cutoff||c.start)>now&&(!is16Hour(c)||validSessions(c))).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
  if(!active.length)return '';
  return `<section class="up-schedule" aria-labelledby="up-title"><style>
 .up-schedule{background:#762529;color:white;padding:20px 0 22px;scroll-margin-top:115px}
@@ -85,6 +105,12 @@ function upcomingClasses(home,now=Date.now()){
 .up-cal{background:#f6eee5;color:#762529;border-radius:5px;text-align:center;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:start;line-height:1.1}
 .up-cal b{font-size:38px;line-height:1.04;letter-spacing:-.04em}
 .up-cal .up-month{font-size:13px;font-weight:800;letter-spacing:.09em}
+.up-listing.up-multi{grid-template-columns:106px minmax(0,1fr)}
+.up-cal-multi b{font-size:28px;white-space:nowrap;letter-spacing:-.045em}
+.up-cal-multi .up-month{letter-spacing:.04em}
+.up-cal-multi .up-weekday{font-size:10px}
+.up-cal-multi .up-date-join{font-size:12px;margin:4px 0}
+.up-details .up-attendance{color:#762529;font-weight:800;margin:0 0 3px}
 .up-cal .up-weekday{margin-top:4px;font-size:10px;font-weight:700;letter-spacing:.02em;color:#60534e}
 .up-details{min-width:0}.up-details h3{font-size:clamp(17px,1.65vw,21px);color:#1b1b1b;letter-spacing:-.025em;line-height:1.22;margin:0 0 6px}
 .up-details p{font-size:14px;color:#514e4b;line-height:1.45;margin:0}
@@ -92,6 +118,7 @@ function upcomingClasses(home,now=Date.now()){
 .up-link{grid-column:1/-1;display:flex;align-items:center;gap:6px;border-top:1px solid #ded8d2;padding:8px 0 0;color:#762529!important;font-size:14px;font-weight:800;text-decoration:none;min-height:36px}
 .up-link:hover,.up-toggle:hover{text-decoration:underline}
 .up-single .up-listing{grid-template-columns:70px minmax(0,1fr) auto;align-items:center}
+.up-single .up-listing.up-multi{grid-template-columns:106px minmax(0,1fr) auto}
 .up-single .up-cal{align-self:center}
 .up-single .up-link{grid-column:auto;border-top:0;padding:0}
 .up-schedfoot{margin-top:12px}
@@ -104,6 +131,8 @@ function upcomingClasses(home,now=Date.now()){
  .up-grid{grid-template-columns:minmax(0,1fr);gap:10px}
  .up-listing,.up-single .up-listing{grid-template-columns:60px minmax(0,1fr);padding:11px;gap:8px 12px}
  .up-cal b{font-size:32px}
+ .up-listing.up-multi,.up-single .up-listing.up-multi{grid-template-columns:94px minmax(0,1fr)}
+ .up-cal-multi b{font-size:24px}
  .up-single .up-link{grid-column:1/-1;border-top:1px solid #ded8d2;padding:7px 0 0}
  .up-schedhead h2{font-size:20px}
  .up-count,.up-summary{font-size:12px}
@@ -114,9 +143,10 @@ function upcomingClasses(home,now=Date.now()){
 ${active.map((c,i)=>{
  const parts=c.description.split(' · '),price=parts.find(p=>p.startsWith('USCCA listed price: '));
  const details=parts.filter(p=>p!==price && p!=='Chicago, IL' && !['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].includes(p)).join(' · ');
- return `<article class="up-listing" data-until="${Date.parse(c.cutoff||c.start)}" ${i>=2?'hidden':''}>
-<time class="up-cal" datetime="${c.start}" aria-label="${chicagoDate(c.start,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}"><span class="up-month">${chicagoDate(c.start,{month:'short'}).toUpperCase()}</span><b>${chicagoDate(c.start,{day:'2-digit'})}</b><span class="up-weekday">${chicagoDate(c.start,{weekday:'short'}).toUpperCase()} · ${chicagoDate(c.start,{year:'numeric'})}</span></time>
-<div class="up-details"><h3>${c.title}</h3><p>${details}</p>${parts.includes('Chicago, IL')?'<p>Chicago, IL</p>':''}${price?`<span class="up-price" title="USCCA listed price">${price.replace('USCCA listed price: ','')}</span>`:''}</div>
+ const multi=validSessions(c),display=multi?twoDayDisplay(multi):null;
+ return `<article class="up-listing${display?' up-multi':''}" data-until="${Date.parse(c.cutoff||c.start)}" ${i>=2?'hidden':''}>
+${display?display.calendar:`<time class="up-cal" datetime="${c.start}" aria-label="${chicagoDate(c.start,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}"><span class="up-month">${chicagoDate(c.start,{month:'short'}).toUpperCase()}</span><b>${chicagoDate(c.start,{day:'2-digit'})}</b><span class="up-weekday">${chicagoDate(c.start,{weekday:'short'}).toUpperCase()} · ${chicagoDate(c.start,{year:'numeric'})}</span></time>`}
+<div class="up-details"><h3>${c.title}</h3>${display?display.details:`<p>${details}</p>`}${parts.includes('Chicago, IL')?'<p>Chicago, IL</p>':''}${price?`<span class="up-price" title="USCCA listed price">${price.replace('USCCA listed price: ','')}</span>`:''}</div>
 <a class="up-link" href="${c.url}" target="_blank" rel="noopener noreferrer">View class details ${scheduleArrow}</a></article>`;
 }).join('')}</div>
 <div class="up-schedfoot" ${active.length>2?'':'hidden'}><p class="up-summary" aria-live="polite">Showing 2 of ${active.length} upcoming classes</p><button type="button" class="up-toggle" aria-expanded="false" aria-controls="up-class-list"><span>View full schedule</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
