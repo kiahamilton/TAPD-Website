@@ -84,7 +84,7 @@ function twoDayDisplay(sessions){
  const [a,b]=sessions.map(x=>x.start),sameMonth=chicagoDate(a,{month:'numeric',year:'numeric'})===chicagoDate(b,{month:'numeric',year:'numeric'}),consecutive=calendarDay(b)-calendarDay(a)===86400000,sep=consecutive?'–':' & ';
  const year=d=>chicagoDate(d,{year:'numeric'}),month=d=>chicagoDate(d,{month:'short'}).toUpperCase(),day=d=>chicagoDate(d,{day:'2-digit'}),weekday=d=>chicagoDate(d,{weekday:'short'}).toUpperCase();
  const dates=sessions.map(x=>chicagoDate(x.start,{weekday:'long',month:'long',day:'numeric',year:'numeric'})).join(' and ');
- const calendar=sameMonth?`<span class="up-month">${month(a)}</span><b>${day(a)}${sep}${day(b)}</b><span class="up-weekday">${weekday(a)}${consecutive?'–':' & '}${weekday(b)} · ${year(a)}</span>`:`<span class="up-month">${month(a)} ${day(a)} · ${year(a)}</span><span class="up-date-join">${consecutive?'to':'&'}</span><span class="up-month">${month(b)} ${day(b)} · ${year(b)}</span>`;
+ const calendar=sameMonth?`<span class="up-month">${month(a)}</span><b>${day(a)}${consecutive?sep:'<span class="up-date-and">&amp;</span>'}${day(b)}</b><span class="up-weekday">${weekday(a)}${consecutive?'–':' & '}${weekday(b)} · ${year(a)}</span>`:`<span class="up-month">${month(a)} ${day(a)} · ${year(a)}</span><span class="up-date-join">${consecutive?'to':'&'}</span><span class="up-month">${month(b)} ${day(b)} · ${year(b)}</span>`;
  const times=sessions.map(sessionTime),timeLine=consecutive&&times[0]===times[1]?`<p>${chicagoDate(a,{weekday:'long'})} &amp; ${chicagoDate(b,{weekday:'long'})} · ${times[0]}</p>`:`<p>${chicagoDate(a,{month:'short',day:'numeric'})} · ${times[0]}</p><p>${chicagoDate(b,{month:'short',day:'numeric'})} · ${times[1]}</p>`;
  return {calendar:`<div class="up-cal up-cal-multi" role="group" aria-label="${dates}">${calendar}</div>`,details:`<p class="up-attendance">Two-day course · Both days required</p>${timeLine}`};
 }
@@ -103,10 +103,11 @@ function upcomingClasses(home,now=Date.now()){
 .up-grid.up-single{grid-template-columns:minmax(0,1fr)}
 .up-listing{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px 14px;background:#fff;color:#191919;padding:14px;border-radius:8px;align-items:start}
 .up-cal{background:#f6eee5;color:#762529;border-radius:5px;text-align:center;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:start;line-height:1.1}
-.up-cal b{font-size:38px;line-height:1.04;letter-spacing:-.04em}
+.up-cal b{font-size:34px;line-height:1.04;letter-spacing:-.04em}
 .up-cal .up-month{font-size:13px;font-weight:800;letter-spacing:.09em}
 .up-listing.up-multi{grid-template-columns:106px minmax(0,1fr)}
-.up-cal-multi b{font-size:28px;white-space:nowrap;letter-spacing:-.045em}
+.up-cal-multi b{white-space:nowrap;letter-spacing:-.04em}
+.up-cal-multi b .up-date-and{font-size:.52em;vertical-align:middle;letter-spacing:0;margin-inline:2px}
 .up-cal-multi .up-month{letter-spacing:.04em}
 .up-cal-multi .up-weekday{font-size:10px}
 .up-cal-multi .up-date-join{font-size:12px;margin:4px 0}
@@ -130,9 +131,8 @@ function upcomingClasses(home,now=Date.now()){
  .up-schedule{padding:16px 0 18px}
  .up-grid{grid-template-columns:minmax(0,1fr);gap:10px}
  .up-listing,.up-single .up-listing{grid-template-columns:60px minmax(0,1fr);padding:11px;gap:8px 12px}
- .up-cal b{font-size:32px}
+ .up-cal b{font-size:30px}
  .up-listing.up-multi,.up-single .up-listing.up-multi{grid-template-columns:94px minmax(0,1fr)}
- .up-cal-multi b{font-size:24px}
  .up-single .up-link{grid-column:1/-1;border-top:1px solid #ded8d2;padding:7px 0 0}
  .up-schedhead h2{font-size:20px}
  .up-count,.up-summary{font-size:12px}
