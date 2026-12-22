@@ -365,3 +365,16 @@
  .site-credentials .trust-item{justify-content:flex-start;padding-inline:0;font-size:13px;gap:8px}
  .site-credentials .trust-item svg{width:34px;height:34px}
 }
+
+/* Premium editorial palette preview — existing layouts, imagery and brand red are preserved. */
+:root{--paper:#f7f4ee;--stone:#dad4c8;--burgundy:#762529;--line:#c9c1b4;--muted:#575653}
+.brand-identity{background:var(--white)}
+.section:has(> .wrap > .explore-head){background:var(--paper)}
+.season{background:var(--stone)}
+.section.dark{background:var(--ink)}
+.resource-home{background:var(--white);border-color:var(--line)}
+.section:has(> .feature-grid > .feature-portrait){background:var(--stone)}
+.section[aria-labelledby="student-experience-title"]{background:var(--white)}
+.instructor-contact-section{background:var(--paper)}
+.site-credentials{background:var(--stone);border-color:#c4bcaf}
+.footer.footer-v32{background:var(--ink)}
