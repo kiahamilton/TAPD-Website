@@ -519,3 +519,14 @@ body{font-size:var(--type-body);line-height:1.55}
 @media(min-width:680px){.kc-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-three{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-expert-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}.kc-expert img{max-height:390px}}
 @media(min-width:1000px){.kc-three{grid-template-columns:repeat(3,minmax(0,1fr))}.kc-article-grid{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:64px}}
 @media(max-width:679px){.page>.kc-hero{background-position:76% center;background-image:linear-gradient(90deg,#17181af2 0%,#17181ad9 70%,#17181aa8 100%),url("assets/photos/resources-editorial.webp");min-height:0}.kc-hero-btn{width:100%}.kc-expert-grid>div{padding-bottom:0}.kc-expert .btn{width:100%}.kc-guide{min-height:0}}
+
+/* Phase 5 USCCA priority: a distinct featured partner band within Knowledge Center. */
+.page>.kc-uscca{background:var(--brand-band,#bc182d);color:white;scroll-margin-top:100px;padding-block:clamp(32px,4vw,58px);border:0}
+.kc-uscca-grid{display:grid;grid-template-columns:1fr;align-items:center;gap:24px}
+.kc-uscca .eyebrow,.kc-uscca p{color:white}.kc-uscca .eyebrow:before{background:white}
+.page .kc-uscca h2{font-size:var(--type-section-title);margin:0 0 12px}.kc-uscca p{font-size:var(--type-body);max-width:65ch;margin:0}
+.kc-uscca .btn{background:white;border-color:white;color:var(--burgundy,#802729);justify-self:start}
+.kc-uscca .btn:hover{background:var(--paper);color:var(--burgundy,#802729)}
+@media(min-width:850px){.kc-uscca-grid{grid-template-columns:minmax(0,1fr) auto;gap:40px}.kc-library .kc-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:680px) and (max-width:849px){.kc-library .kc-topic:last-child{grid-column:1/-1}}
+@media(max-width:679px){.kc-uscca .btn{width:100%}}
