@@ -491,3 +491,20 @@ body{font-size:var(--type-body);line-height:1.55}
  .holiday-copy{max-width:100%}.holiday-copy h2{max-width:16ch}.holiday-copy>p{max-width:49ch}
 }
 @media(max-width:479px){.holiday-actions .btn{width:100%}}
+
+/* USCCA resource feature: full-bleed integrated studio photography. */
+.page>.section.resource-home{
+ background-color:var(--brand-band,#bc182d);
+ background-image:linear-gradient(90deg,#bc182df5 0%,#bc182de0 30%,#bc182d80 48%,#bc182d00 73%),url("assets/photos/resources-editorial.webp");
+ background-size:cover;background-position:right center;background-repeat:no-repeat;
+ min-height:clamp(390px,31vw,520px);display:flex;align-items:center;position:relative;overflow:hidden;color:white;border:0
+}
+.resource-home .wrap{display:block;width:100%;position:relative}
+.resource-home .resource-home-copy{max-width:55%;min-width:0}
+.resource-home-copy>p{max-width:51ch;line-height:1.65;color:white}
+.resource-home-copy .btn{margin-top:24px}
+@media(max-width:759px){
+ .page>.section.resource-home{min-height:0;padding-top:calc(var(--section-y) + 80px);background-position:78% top;background-image:linear-gradient(180deg,#bc182d38 0%,#bc182dcb 28%,#bc182df5 60%,#bc182d 100%),url("assets/photos/resources-editorial.webp")}
+ .resource-home .resource-home-copy{max-width:100%}
+}
+@media(max-width:479px){.resource-home-copy .btn{width:100%}}
