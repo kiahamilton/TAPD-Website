@@ -349,3 +349,9 @@
 
 /* Slightly larger homepage credential icons. */
 .brand-identity + .trust .trust-item svg{width:32px;height:32px}
+
+/* Keep homepage brand and credential bands on one centered desktop content measure. */
+@media(min-width:1050px){
+ .brand-identity .brand-identity-row,
+ .brand-identity + .trust .wrap{width:100%;max-width:clamp(960px,80vw,1100px)}
+}
