@@ -343,23 +343,23 @@
 /* Homepage: center the brand lockup and give each credential equal visual weight. */
 .brand-identity .brand-identity-row{justify-content:center}
 .brand-identity .brand-identity-copy{text-align:left;flex:0 1 auto}
-.brand-identity + .trust .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:18px}
-.brand-identity + .trust .trust-item{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;min-width:0}
-@media(max-width:649px){.brand-identity + .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding-block:14px}}
+.site-credentials .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:18px}
+.site-credentials .trust-item{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;min-width:0}
+@media(max-width:649px){.site-credentials .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding-block:14px}}
 
 /* Slightly larger homepage credential icons. */
-.brand-identity + .trust .trust-item svg{width:32px;height:32px}
+.site-credentials .trust-item svg{width:32px;height:32px}
 
 /* Keep homepage brand and credential bands on one centered desktop content measure. */
 @media(min-width:1050px){
  .brand-identity .brand-identity-row,
- .brand-identity + .trust .wrap{width:100%;max-width:clamp(960px,80vw,1100px)}
+ .site-credentials .wrap{width:100%;max-width:clamp(960px,80vw,1100px)}
 }
 
-/* Homepage preview: compact horizontal icon/label credential groups. */
-.brand-identity + .trust .wrap{gap:10px;padding-block:10px}
-.brand-identity + .trust .trust-item{flex-direction:row;align-items:center;justify-content:center;text-align:left;gap:9px;padding:6px 4px;line-height:1.3}
+/* Shared compact horizontal credential strip above the footer. */
+.site-credentials .wrap{gap:10px;padding-block:10px}
+.site-credentials .trust-item{flex-direction:row;align-items:center;justify-content:center;text-align:left;gap:9px;padding:6px 4px;line-height:1.3}
 @media(max-width:899px){
- .brand-identity + .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding-block:10px}
- .brand-identity + .trust .trust-item{justify-content:flex-start;padding-inline:4px}
+ .site-credentials .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding-block:10px}
+ .site-credentials .trust-item{justify-content:flex-start;padding-inline:4px}
 }
