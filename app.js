@@ -101,7 +101,7 @@ function upcomingClasses(home,now=Date.now()){
 .up-count,.up-summary{color:#fae7c7;font-size:13px;margin:0}
 .up-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .up-grid.up-single{grid-template-columns:minmax(0,1fr)}
-.up-listing{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px 14px;background:#fff;color:#191919;padding:14px;border-radius:8px;align-items:start}
+.up-listing{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px 14px;background:#fff;color:#191919;padding:14px;border-radius:8px;align-items:start;grid-template-rows:minmax(0,1fr) auto}
 .up-cal{background:#f6eee5;color:#762529;border-radius:5px;text-align:center;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:start;line-height:1.1}
 .up-cal b{font-size:34px;line-height:1.04;letter-spacing:-.04em}
 .up-cal .up-month{font-size:13px;font-weight:800;letter-spacing:.09em}
@@ -116,12 +116,12 @@ function upcomingClasses(home,now=Date.now()){
 .up-details{min-width:0}.up-details h3{font-size:clamp(17px,1.65vw,21px);color:#1b1b1b;letter-spacing:-.025em;line-height:1.22;margin:0 0 6px}
 .up-details p{font-size:14px;color:#514e4b;line-height:1.45;margin:0}
 .up-price{display:block;margin-top:5px;font-size:16px;color:#1b1b1b;font-weight:800}
-.up-link{grid-column:1/-1;display:flex;align-items:center;gap:6px;border-top:1px solid #ded8d2;padding:8px 0 0;color:#762529!important;font-size:14px;font-weight:800;text-decoration:none;min-height:36px}
+.up-link{grid-column:1/-1;align-self:end;display:flex;align-items:center;gap:6px;border-top:1px solid #ded8d2;padding:8px 0 0;color:#762529!important;font-size:14px;font-weight:800;text-decoration:none;min-height:36px}
 .up-link:hover,.up-toggle:hover{text-decoration:underline}
-.up-single .up-listing{grid-template-columns:70px minmax(0,1fr) auto;align-items:center}
+.up-single .up-listing{grid-template-columns:70px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}
 .up-single .up-listing.up-multi{grid-template-columns:106px minmax(0,1fr) auto}
 .up-single .up-cal{align-self:center}
-.up-single .up-link{grid-column:auto;border-top:0;padding:0}
+.up-single .up-link{grid-column:auto;align-self:center;border-top:0;padding:0}
 .up-schedfoot{margin-top:12px}
 .up-toggle{background:transparent;border:0;cursor:pointer;color:#fff;padding:6px 0;font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px;text-align:left}
 .up-toggle svg{transition:transform .15s}
@@ -133,7 +133,8 @@ function upcomingClasses(home,now=Date.now()){
  .up-listing,.up-single .up-listing{grid-template-columns:60px minmax(0,1fr);padding:11px;gap:8px 12px}
  .up-cal b{font-size:30px}
  .up-listing.up-multi,.up-single .up-listing.up-multi{grid-template-columns:94px minmax(0,1fr)}
- .up-single .up-link{grid-column:1/-1;border-top:1px solid #ded8d2;padding:7px 0 0}
+ .up-single .up-listing{grid-template-rows:minmax(0,1fr) auto}
+ .up-single .up-link{grid-column:1/-1;align-self:end;border-top:1px solid #ded8d2;padding:7px 0 0}
  .up-schedhead h2{font-size:20px}
  .up-count,.up-summary{font-size:12px}
  .up-toggle{font-size:13px}
