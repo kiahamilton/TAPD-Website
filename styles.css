@@ -348,17 +348,20 @@
 @media(max-width:649px){.site-credentials .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding-block:14px}}
 
 /* Slightly larger homepage credential icons. */
-.site-credentials .trust-item svg{width:32px;height:32px}
+.site-credentials .trust-item svg{width:36px;height:36px}
 
-/* Keep the shared footer credential bar compact and centered. */
-@media(min-width:1050px){
- .site-credentials .wrap{width:100%;max-width:clamp(960px,80vw,1100px)}
-}
+/* Match the footer's shared content width and horizontal gutters. */
+.site-credentials .wrap{width:100%;max-width:var(--max)}
 
 /* Shared compact horizontal credential strip above the footer. */
 .site-credentials .wrap{gap:10px;padding-block:10px}
-.site-credentials .trust-item{flex-direction:row;align-items:center;justify-content:center;text-align:left;gap:9px;padding:6px 4px;line-height:1.3}
+.site-credentials .trust-item{flex-direction:row;align-items:center;justify-content:center;text-align:left;gap:10px;padding:6px 0;line-height:1.3;font-size:14px}
+@media(min-width:900px){
+ .site-credentials .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+ .site-credentials .trust-item{justify-content:flex-start}
+}
 @media(max-width:899px){
  .site-credentials .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding-block:10px}
- .site-credentials .trust-item{justify-content:flex-start;padding-inline:4px}
+ .site-credentials .trust-item{justify-content:flex-start;padding-inline:0;font-size:13px;gap:8px}
+ .site-credentials .trust-item svg{width:34px;height:34px}
 }
