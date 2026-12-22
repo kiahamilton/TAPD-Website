@@ -340,8 +340,8 @@
 /* FAQ page: separate the class policies from the closing instructor contact card. */
 .section[aria-labelledby="class-policy-faq-title"] + .instructor-contact-section{padding-top:clamp(36px,4.5vw,64px)}
 
-/* Homepage: center the brand lockup and give each credential equal visual weight. */
-.brand-identity .brand-identity-row{justify-content:center}
+/* Homepage: align the brand lockup with the standard content and hero gutter. */
+.brand-identity .brand-identity-row{justify-content:flex-start;width:100%;max-width:var(--max)}
 .brand-identity .brand-identity-copy{text-align:left;flex:0 1 auto}
 .site-credentials .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:18px}
 .site-credentials .trust-item{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;min-width:0}
@@ -350,9 +350,8 @@
 /* Slightly larger homepage credential icons. */
 .site-credentials .trust-item svg{width:32px;height:32px}
 
-/* Keep homepage brand and credential bands on one centered desktop content measure. */
+/* Keep the shared footer credential bar compact and centered. */
 @media(min-width:1050px){
- .brand-identity .brand-identity-row,
  .site-credentials .wrap{width:100%;max-width:clamp(960px,80vw,1100px)}
 }
 
