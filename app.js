@@ -111,9 +111,9 @@ function upcomingClasses(home,now=Date.now()){
 .up-cal-multi .up-date-join{font-size:14px;margin:0}
 .up-details .up-attendance{color:#762529;font-weight:800;margin:0 0 3px}
 .up-cal .up-weekday{margin:0 0 0 auto;font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap;color:#60534e}
-.up-details{min-width:0;display:flex;flex-direction:column;align-items:stretch}.up-title-price{display:flex;align-items:baseline;justify-content:flex-start;gap:12px;margin-bottom:6px;min-width:0}.up-details h3{font-size:clamp(17px,1.65vw,21px);color:#1b1b1b;letter-spacing:-.025em;line-height:1.22;margin:0;min-width:0}
+.up-details{min-width:0;display:flex;flex-direction:column;align-items:stretch}.up-title-price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;min-width:0}.up-details h3{font-size:clamp(17px,1.65vw,21px);color:#1b1b1b;letter-spacing:-.025em;line-height:1.22;margin:0;min-width:0}
 .up-details p{font-size:14px;color:#514e4b;line-height:1.45;margin:0}
-.up-price{display:block;flex:none;text-align:left;margin:0;font-size:24px;line-height:1.1;letter-spacing:-.025em;color:#1b1b1b;font-weight:800;white-space:nowrap}
+.up-price{display:block;flex:none;text-align:right;margin:0;font-size:24px;line-height:1.1;letter-spacing:-.025em;color:#1b1b1b;font-weight:800;white-space:nowrap}
 .up-link{grid-column:1/-1;align-self:end;display:flex;align-items:center;gap:6px;border-top:1px solid #ded8d2;padding:8px 0 0;color:#762529!important;font-size:14px;font-weight:800;text-decoration:none;min-height:36px}
 .up-link:hover,.up-toggle:hover{text-decoration:underline}
 .up-schedfoot{margin-top:12px}
@@ -132,7 +132,7 @@ function upcomingClasses(home,now=Date.now()){
  .up-details{padding-inline:1px}
  .up-title-price{display:contents}
  .up-details h3{margin-bottom:6px}
- .up-details .up-price{order:1;align-self:flex-start;margin-top:6px}
+ .up-details .up-price{order:1;align-self:flex-start;text-align:left;margin-top:6px}
  .up-link{padding-top:7px}
  .up-schedhead h2{font-size:20px}
  .up-count,.up-summary{font-size:12px}
