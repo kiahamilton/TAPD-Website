@@ -423,3 +423,46 @@ body{background:var(--paper)}
 .site-credentials{background:var(--stone);border-color:var(--line)}
 .footer.footer-v32{background:var(--ink)}
 @media(max-width:600px){.instructor-contact-section .contact-prompt{gap:16px}}
+
+/* Shared typography scale. Content headings match across routes; the hero,
+   compact schedule, brand lockup and footer retain their own functional scales. */
+:root{
+ --type-body:16px;--type-small:14px;--type-eyebrow:11px;
+ --type-page-title:clamp(34px,5.4vw,67px);
+ --type-section-title:clamp(34px,5.4vw,67px);
+ --type-subhead:clamp(24px,2.4vw,30px);
+ --type-card-title:24px;--type-detail-title:18px;
+ --type-heading-weight:900;--type-heading-leading:1.08;
+ --type-heading-tracking:-.03em;
+ --type-cta-title:clamp(20px,2vw,26px);
+}
+body{font-size:var(--type-body);line-height:1.55}
+.page .page-title{font-size:var(--type-page-title);font-weight:var(--type-heading-weight);line-height:var(--type-heading-leading);letter-spacing:var(--type-heading-tracking)}
+.page .section h2,
+.page .section .section-head h2,
+.page .section .section-head.resource-library-head h2,
+.page .licensing-redesign .section h2{
+ font-size:var(--type-section-title);font-weight:var(--type-heading-weight);
+ line-height:var(--type-heading-leading);letter-spacing:var(--type-heading-tracking);
+ white-space:normal;overflow-wrap:break-word;
+}
+.page .section .section-head h2{margin:0}
+.page .section .eyebrow,.page-intro .eyebrow{font-size:var(--type-eyebrow);font-weight:800;letter-spacing:2px}
+.page .section .service h3,.page .section .course h3,.page .section .panel h3,
+.page .section .resource-card h3,.page .licensing-redesign .panel h3{
+ font-size:var(--type-card-title);font-weight:800;line-height:1.2;letter-spacing:-.025em;
+}
+.page .section .foundations h3,.page .licensing-redesign .lic-course h3,
+.page .licensing-redesign .lic-curriculum>div:first-child h3,.page .licensing-redesign .lic-faq-group-title{
+ font-size:var(--type-subhead);font-weight:800;line-height:1.2;letter-spacing:-.025em;
+}
+.page .licensing-redesign .lic-list h3,.page .licensing-redesign .lic-topics h4,.page .section .found-grid h4{
+ font-size:var(--type-detail-title);font-weight:800;line-height:1.25;letter-spacing:0
+}
+.page .instructor-contact-section .contact-prompt h3{font-size:var(--type-cta-title);font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.page .section .intro,.page .section .section-head>p,.page .section .feature-copy>p,.page .section .resource-home-copy>p,
+.page .licensing-redesign .lic-intro,.page .section .panel>p,.page .section .course>p:not(.small),.page .section .resource-card>p,.page .section .service p{
+ font-size:var(--type-body);line-height:1.55
+}
+.page .section .small,.page .licensing-redesign .lic-list p,.page .licensing-redesign .lic-topics p{font-size:var(--type-small);line-height:1.5}
+@media(max-width:380px){:root{--type-section-title:30px;--type-page-title:32px}}
