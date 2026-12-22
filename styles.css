@@ -378,3 +378,48 @@
 .instructor-contact-section{background:var(--paper)}
 .site-credentials{background:var(--stone);border-color:#c4bcaf}
 .footer.footer-v32{background:var(--ink)}
+
+/* TAP'D visual system — bolder color, consistent full-bleed rhythm. */
+:root{
+ --paper:#faf7f2;--white:#fff;--stone:#eee4d7;--blush:#f5dbd3;
+ --red:#c61d2d;--brand-band:#bc182d;--burgundy:#762529;--ink:#17181a;
+ --line:#d8cfc6;--muted:#565350;--section-y:clamp(44px,5.25vw,76px);--band-y:clamp(26px,3.2vw,44px);
+}
+body{background:var(--paper)}
+.header,.nav{background:var(--white)}
+.page-intro{padding-block:var(--section-y)}
+.page>.section,.licensing-redesign>.section{padding-block:var(--section-y)}
+.page:has(>.instructor-contact-section)>.section:nth-last-child(2),
+.page:has(>.instructor-contact-section)>.section.dark:nth-last-child(2){padding-bottom:var(--section-y)}
+.page>.section:has(>.cols>.contact-info>img[src$="damon-owner-portrait-transparent.png"]){padding-bottom:0}
+.brand-identity{background:var(--white)}
+.page>.section:has(>.wrap>.explore-head){background:var(--paper)}
+.page>.section.season{background:var(--blush)}
+.season-art{border-color:#be7e77}
+.page>.section.dark{background:var(--ink)}
+.page>.section.resource-home{background:var(--brand-band);color:white;border:0}
+.resource-home p{color:#fff}
+.resource-home .eyebrow:before,.lic-dark .eyebrow:before{background:white}
+.resource-home .btn{background:white;color:var(--burgundy);border-color:white}
+.page>.section:has(>.feature-grid>.feature-portrait){background:var(--paper)}
+.page>.section[aria-labelledby="student-experience-title"]{background:white}
+.page>.section[aria-labelledby="class-policy-faq-title"]{margin-top:0;background:white}
+.licensing-redesign>.section:not(.lic-white):not(.lic-dark){background:var(--paper)}
+.licensing-redesign>.section.lic-white{background:#fff}
+.licensing-redesign>.section.lic-dark{background:var(--brand-band);color:white}
+.licensing-redesign .lic-dark p,.licensing-redesign .lic-responsibilities small{color:#fff}
+.licensing-redesign .lic-responsibilities,.licensing-redesign .lic-responsibilities div{border-color:#ffffff70}
+.page>.instructor-contact-section,
+.page>.section.dark+.instructor-contact-section,
+.page>[aria-labelledby="student-experience-title"]+.instructor-contact-section,
+.page>.section[aria-labelledby="class-policy-faq-title"]+.instructor-contact-section{
+ background:var(--brand-band);color:white;padding-block:var(--band-y)
+}
+.instructor-contact-section .contact-prompt{padding:0;margin:0;background:transparent;border:0}
+.instructor-contact-section .contact-prompt h3,.instructor-contact-section .contact-prompt p{color:white}
+.instructor-contact-section .contact-prompt .btn{background:white;color:var(--burgundy);border-color:white}
+.section .course,.section .resource-card{border-top-color:var(--red)}
+.filter[aria-pressed=true]{background:var(--burgundy);border-color:var(--burgundy)}
+.site-credentials{background:var(--stone);border-color:var(--line)}
+.footer.footer-v32{background:var(--ink)}
+@media(max-width:600px){.instructor-contact-section .contact-prompt{gap:16px}}
