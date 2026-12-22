@@ -101,19 +101,19 @@ function upcomingClasses(home,now=Date.now()){
 .up-count,.up-summary{color:#fae7c7;font-size:13px;margin:0}
 .up-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .up-grid.up-single{grid-template-columns:minmax(0,1fr)}
-.up-listing{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px;background:#fff;color:#191919;padding:14px;border-radius:8px;align-items:start}
-.up-cal{background:#f6eee5;color:#762529;border-radius:5px;text-align:left;padding:8px 12px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;align-self:stretch;gap:4px 10px;line-height:1.1;min-width:0}
-.up-cal b,.up-cal .up-month{font-size:27px;font-weight:700;line-height:1.1;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up-listing{--up-card-inset:12px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px;background:#fff;color:#191919;padding:14px;border-radius:8px;align-items:start}
+.up-cal{background:#f6eee5;color:#762529;border-radius:5px;text-align:left;padding:8px var(--up-card-inset);display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;align-self:stretch;gap:4px 10px;line-height:1.1;min-width:0}
+.up-cal b,.up-cal .up-month{font-size:23px;font-weight:700;line-height:1.1;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .up-cal-multi b{white-space:nowrap}
 .up-cal-multi b .up-date-and{font-size:.52em;vertical-align:middle;letter-spacing:0;margin-inline:2px}
-.up-cal:has(.up-date-join) .up-month{font-size:18px;letter-spacing:0}
+.up-cal:has(.up-date-join) .up-month{font-size:15.5px;letter-spacing:0}
 .up-cal-multi .up-date-join{font-size:14px;margin:0}
 .up-details .up-attendance{color:#762529;font-weight:800;margin:0 0 3px}
 .up-cal .up-weekday{margin:0 0 0 auto;font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap;color:#60534e}
-.up-details{min-width:0;display:flex;flex-direction:column;align-items:stretch}.up-title-price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;min-width:0}.up-details h3{font-size:clamp(17px,1.65vw,21px);color:#1b1b1b;letter-spacing:-.025em;line-height:1.22;margin:0;min-width:0}
+.up-details{min-width:0;padding-inline:var(--up-card-inset);display:flex;flex-direction:column;align-items:stretch}.up-title-price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;min-width:0}.up-details h3{font-size:clamp(17px,1.65vw,21px);color:#1b1b1b;letter-spacing:-.025em;line-height:1.22;margin:0;min-width:0}
 .up-details p{font-size:14px;color:#514e4b;line-height:1.45;margin:0}
 .up-price{display:block;flex:none;text-align:right;margin:0;font-size:24px;line-height:1.1;letter-spacing:-.025em;color:#1b1b1b;font-weight:800;white-space:nowrap}
-.up-link{grid-column:1/-1;align-self:end;display:flex;align-items:center;gap:6px;border-top:1px solid #ded8d2;padding:8px 0 0;color:#762529!important;font-size:14px;font-weight:800;text-decoration:none;min-height:36px}
+.up-link{grid-column:1/-1;align-self:end;display:flex;align-items:center;gap:6px;border-top:1px solid #ded8d2;padding:8px var(--up-card-inset) 0;color:#762529!important;font-size:14px;font-weight:800;text-decoration:none;min-height:36px}
 .up-link:hover,.up-toggle:hover{text-decoration:underline}
 .up-schedfoot{margin-top:12px}
 .up-toggle{background:transparent;border:0;cursor:pointer;color:#fff;padding:6px 0;font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px;text-align:left}
@@ -124,14 +124,13 @@ function upcomingClasses(home,now=Date.now()){
  .up-schedule{padding:16px 0 18px}
  .up-grid{grid-template-columns:minmax(0,1fr);gap:10px}
  .up-listing{padding:11px;gap:9px}
- .up-cal{gap:4px 8px;padding:7px 12px}
- .up-cal b,.up-cal .up-month{font-size:24px}
- .up-cal:has(.up-date-join) .up-month{font-size:16px}
+ .up-cal{gap:4px 8px;padding-block:7px}
+ .up-cal b,.up-cal .up-month{font-size:20.5px}
+ .up-cal:has(.up-date-join) .up-month{font-size:13.5px}
  .up-cal .up-weekday{font-size:11px}
- .up-details{padding-inline:1px}
  .up-title-price{display:contents}
  .up-details h3{margin-bottom:6px}
- .up-details .up-price{order:1;align-self:flex-start;text-align:left;margin-top:6px}
+ .up-details .up-price{order:1;align-self:flex-end;text-align:right;margin-top:6px}
  .up-link{padding-top:7px}
  .up-schedhead h2{font-size:20px}
  .up-count,.up-summary{font-size:12px}
