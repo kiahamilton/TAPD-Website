@@ -571,3 +571,41 @@ body{font-size:var(--type-body);line-height:1.55}
   background-image:linear-gradient(90deg,#17181af2 0%,#17181ae0 46%,#17181acb 63%,#17181a9e 75%,#17181a15 94%),var(--hero-photo);
  }
 }
+
+/* Knowledge Center: same vertical rhythm as all interior heroes; USCCA remains
+   first in the content hierarchy in a compact, light partner feature. */
+.page > .kc-hero {
+ min-height:0;
+ display:block;
+}
+.page > .kc-uscca {
+ background:#e9e6de;
+ color:var(--ink);
+ padding-block:clamp(24px,3.2vw,42px);
+ border-bottom:1px solid var(--line);
+}
+.kc-uscca .kc-partner-copy {
+ border-left:4px solid var(--red);
+ padding-left:20px;
+}
+.page .kc-uscca h2 {
+ font-size:var(--type-card-title);
+ letter-spacing:-.5px;
+ line-height:1.15;
+ margin:0 0 6px;
+}
+.kc-uscca .eyebrow {
+ color:var(--burgundy,#802729);
+ margin-bottom:9px;
+}
+.kc-uscca .eyebrow:before {background:var(--red)}
+.kc-uscca p {color:var(--ink);max-width:75ch}
+.kc-uscca .btn {
+ background:var(--red);
+ color:white;
+ border-color:var(--red);
+}
+.kc-uscca .btn:hover {background:var(--burgundy,#802729);border-color:var(--burgundy,#802729);color:white}
+@media(min-width:680px){
+ .page > .page-intro[data-hero-theme="instructor"] {background-position:72% center}
+}
