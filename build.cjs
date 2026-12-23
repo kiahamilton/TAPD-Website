@@ -3,8 +3,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const dist = path.join(__dirname, 'dist');
 const origin = 'https://www.staytapdin.com';
-// Phase 6.2: production remains off. A future approved change is required to enable live measurement.
-const analyticsMode = process.env.VERCEL_ENV === 'preview' ? 'preview' : 'off';
+// Phase 6.3: live measurement on approved production builds only; previews remain simulated.
+const analyticsMode = process.env.VERCEL_ENV === 'production' ? 'live' : process.env.VERCEL_ENV === 'preview' ? 'preview' : 'off';
 fs.rmSync(dist, {recursive:true, force:true});
 fs.mkdirSync(dist, {recursive:true});
 for (const name of ['styles.css','app.js','analytics.js','assets','tapd-social-preview.jpg','tapd-social-preview-v2.jpg','google1b4f115fa1ea209a.html']) {

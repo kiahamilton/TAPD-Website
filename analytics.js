@@ -10,7 +10,7 @@
   const allowed = new Set(['page_view','contact_success','resource_visit']);
   const routes = new Set(['/', '/firearms-training','/illinois-foid-concealed-carry','/range-experiences','/private-events','/gallery','/privacy-policy','/knowledge-center','/knowledge-center/safe-storage','/knowledge-center/family-safety','/knowledge-center/responsible-ownership','/uscca-resources','/firearm-safety','/frequently-asked-questions','/about-the-instructor','/contact']);
   const page = routes.has(location.pathname.replace(/\/$/,'') || '/') ? (location.pathname.replace(/\/$/,'') || '/') : '/';
-  let choice = null, loaded = false, logged = [];
+  let choice = null, loaded = false, logged = [], openedFromSettings = false;
   try { choice = localStorage.getItem(key); } catch {}
   if (choice !== 'allow' && choice !== 'decline') choice = null;
   const origin = 'https://www.staytapdin.com';
@@ -35,6 +35,7 @@
     window.gtag('config',measurement,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:origin+page,page_referrer:referral(),page_title:'TAP’D IN'});
     const script = document.createElement('script');
     script.async = true;
+    script.referrerPolicy = 'no-referrer';
     script.src = 'https://www.googletagmanager.com/gtag/js?id='+measurement;
     document.head.appendChild(script);
   }
@@ -73,8 +74,8 @@
   const settings = document.createElement('button');settings.type='button';settings.className='tapd-settings';settings.textContent='Privacy settings';
   const link = document.querySelector('footer a[href="/privacy-policy"]');
   link?.insertAdjacentElement('afterend',settings);
-  settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;updateReport();if(!panel.hidden)panel.querySelector('button').focus();});
-  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;settings.focus();}});
+  settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;openedFromSettings=!panel.hidden;updateReport();if(!panel.hidden)panel.querySelector('button').focus();});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;if(openedFromSettings)settings.focus({preventScroll:true});}});
   for(const button of panel.querySelectorAll('button[data-choice]')) button.addEventListener('click',()=>{
     const previous=choice;choice=button.dataset.choice;
     try{localStorage.setItem(key,choice);}catch{}
@@ -82,7 +83,7 @@
       logged=[];
       if(live){window['ga-disable-'+measurement]=true;clearCookies();if(loaded)location.reload();}
     } else if(previous!=='allow'){record('page_view');}
-    updateReport();panel.hidden=true;settings.focus();
+    updateReport();panel.hidden=true;if(openedFromSettings)settings.focus({preventScroll:true});openedFromSettings=false;
   });
   document.addEventListener('click',e=>{
     const link=e.target.closest?.('a.resource-link');
