@@ -3,9 +3,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const dist = path.join(__dirname, 'dist');
 const origin = 'https://www.staytapdin.com';
+// Phase 6.2: production remains off. A future approved change is required to enable live measurement.
+const analyticsMode = process.env.VERCEL_ENV === 'preview' ? 'preview' : 'off';
 fs.rmSync(dist, {recursive:true, force:true});
 fs.mkdirSync(dist, {recursive:true});
-for (const name of ['styles.css','app.js','assets','tapd-social-preview.jpg','tapd-social-preview-v2.jpg','google1b4f115fa1ea209a.html']) {
+for (const name of ['styles.css','app.js','analytics.js','assets','tapd-social-preview.jpg','tapd-social-preview-v2.jpg','google1b4f115fa1ea209a.html']) {
   fs.cpSync(path.join(__dirname,name),path.join(dist,name),{recursive:true});
 }
 // Render the actual page templates at build time, without requiring a browser.
@@ -20,7 +22,7 @@ function element(selector) {
   return elements.get(selector);
 }
 const sandbox = vm.createContext({
-  __TAPD_PRERENDER__:true, console,
+  __TAPD_PRERENDER__:true, __TAPD_ANALYTICS_MODE__:analyticsMode, console,
   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(){}},
   window:{addEventListener(){}}, localStorage:{getItem:()=> '3',setItem(){}}
 });
@@ -28,6 +30,7 @@ vm.runInContext(fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),sandbox,{f
 const pages = vm.runInContext('SEO_PAGES',sandbox);
 const navHtml = element('#nav').innerHTML;
 const template = fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
+  .replace('</head>', '<meta name="tapd-analytics-mode" content="'+analyticsMode+'">\n</head>')
   .replace('Please enable JavaScript to view the website.','Interactive features require JavaScript.')
   .replace(/href="#([a-z]+)"/g,(match,id)=>pages[id]?'href="'+pages[id][0]+'"':match)
   .replace(/(src="|href=")(assets\/|styles\.css"|app\.js")/g,'$1/$2');
