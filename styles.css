@@ -607,5 +607,5 @@ body{font-size:var(--type-body);line-height:1.55}
 }
 .kc-uscca .btn:hover {background:var(--burgundy,#802729);border-color:var(--burgundy,#802729);color:white}
 @media(min-width:680px){
- .page > .page-intro[data-hero-theme="instructor"] {background-position:72% center}
+ .page > .page-intro[data-hero-theme="instructor"] {background-position:72% top}
 }
