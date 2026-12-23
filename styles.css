@@ -532,35 +532,33 @@ body{font-size:var(--type-body);line-height:1.55}
 @media(max-width:679px){.kc-uscca .btn{width:100%}}
 
 
-/* Interior pages only: integrated editorial photography, no changes to hero dimensions, typography or spacing.
-   The home slideshow and the existing Knowledge Center hero are intentionally untouched. */
+/* Premium interior banners: page-specific editorial artwork with natural dark negative
+   space. No layout, height, typography or homepage changes. */
 .page > .page-intro[data-hero-theme] {
- --hero-photo: url("/assets/photos/resources-editorial.webp");
- --hero-focus-y: 35%;
- --hero-photo-size: 65% auto;
+ --hero-photo:url("/assets/photos/interior-hero-faq.webp");
  background-color:#17181a;
- background-image:linear-gradient(90deg,#17181a 0%,#17181a 45%,#17181aeb 55%,#28191b90 69%,#32151c33 86%,#32151c20 100%), var(--hero-photo);
- background-size:100% 100%,var(--hero-photo-size);
- background-position:center,right var(--hero-focus-y);
+ background-image:linear-gradient(90deg,#17181ad9 0%,#17181ab3 27%,#17181a55 48%,#17181a00 76%),var(--hero-photo);
+ background-size:cover;
+ background-position:right center;
  background-repeat:no-repeat;
 }
-.page > .page-intro[data-hero-theme="training"] {--hero-photo:url("/assets/photos/tapd-hero-v40-01.webp");--hero-photo-size: 79% auto;--hero-focus-y:12%}
-.page > .page-intro[data-hero-theme="licensing"] {--hero-photo:url("/assets/photos/classroom-session-02.webp");--hero-focus-y:34%}
-.page > .page-intro[data-hero-theme="range"] {--hero-photo:url("/assets/photos/at-the-range-02.webp");--hero-photo-size:57% auto;--hero-focus-y:30%}
-.page > .page-intro[data-hero-theme="events"] {--hero-photo:url("/assets/photos/together-at-the-range-04.jpg");--hero-photo-size:58% auto;--hero-focus-y:25%}
-.page > .page-intro[data-hero-theme="instructor"] {--hero-photo:url("/assets/photos/instructor-portrait-01.jpg");--hero-photo-size:57% auto;--hero-focus-y:8%}
-.page > .page-intro[data-hero-theme="gallery"] {--hero-photo:url("/assets/photos/shared-experiences-01.jpg");--hero-photo-size:57% auto;--hero-focus-y:35%}
-.page > .page-intro[data-hero-theme="contact"] {--hero-photo:url("/assets/photos/at-the-range-01.jpg");--hero-photo-size:55% auto;--hero-focus-y:7%}
-.page > .page-intro[data-hero-theme="uscca"] {--hero-photo:url("/assets/photos/resources-01.webp");--hero-photo-size:66% auto;--hero-focus-y:50%}
-.page > .page-intro[data-hero-theme="safety"] {--hero-photo:url("/assets/photos/resources-editorial.webp");--hero-photo-size:cover;--hero-focus-y:50%}
-.page > .page-intro[data-hero-theme="faq"] {--hero-photo:url("/assets/photos/classroom-presentation-01.webp");--hero-focus-y:38%}
-.page > .page-intro[data-hero-theme="storageguide"] {--hero-photo:url("/assets/photos/resources-editorial.webp");--hero-photo-size:cover;--hero-focus-y:50%}
-.page > .page-intro[data-hero-theme="familyguide"] {--hero-photo:url("/assets/photos/resources-01.webp");--hero-photo-size:66% auto;--hero-focus-y:50%}
-.page > .page-intro[data-hero-theme="responsibilityguide"] {--hero-photo:url("/assets/photos/classroom-session-03.webp");--hero-focus-y:34%}
+.page > .page-intro[data-hero-theme="training"] {--hero-photo:url("/assets/photos/interior-hero-training.webp")}
+.page > .page-intro[data-hero-theme="licensing"] {--hero-photo:url("/assets/photos/interior-hero-licensing.webp")}
+.page > .page-intro[data-hero-theme="range"] {--hero-photo:url("/assets/photos/interior-hero-range.webp")}
+.page > .page-intro[data-hero-theme="events"] {--hero-photo:url("/assets/photos/interior-hero-events.webp")}
+.page > .page-intro[data-hero-theme="instructor"] {--hero-photo:url("/assets/photos/interior-hero-instructor.webp")}
+.page > .page-intro[data-hero-theme="gallery"] {--hero-photo:url("/assets/photos/interior-hero-gallery.webp")}
+.page > .page-intro[data-hero-theme="contact"] {--hero-photo:url("/assets/photos/interior-hero-contact.webp")}
+.page > .page-intro[data-hero-theme="uscca"] {--hero-photo:url("/assets/photos/interior-hero-uscca.webp")}
+.page > .page-intro[data-hero-theme="safety"] {--hero-photo:url("/assets/photos/interior-hero-safety.webp")}
+.page > .page-intro[data-hero-theme="faq"] {--hero-photo:url("/assets/photos/interior-hero-faq.webp")}
+.page > .page-intro[data-hero-theme="storageguide"] {--hero-photo:url("/assets/photos/interior-hero-storageguide.webp")}
+.page > .page-intro[data-hero-theme="familyguide"] {--hero-photo:url("/assets/photos/interior-hero-familyguide.webp")}
+.page > .page-intro[data-hero-theme="responsibilityguide"] {--hero-photo:url("/assets/photos/interior-hero-responsibilityguide.webp")}
 @media(max-width:679px){
  .page > .page-intro[data-hero-theme] {
-  background-image:linear-gradient(90deg,#17181af5 0%,#17181ae8 45%,#17181abb 76%,#17181a9c 100%),var(--hero-photo);
-  background-size:100% 100%,cover;
-  background-position:center,right var(--hero-focus-y);
+  background-image:linear-gradient(90deg,#17181af2 0%,#17181ad9 48%,#17181a9e 100%),var(--hero-photo);
+  background-size:cover;
+  background-position:76% center;
  }
 }
