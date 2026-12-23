@@ -3,8 +3,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const dist = path.join(__dirname, 'dist');
 const origin = 'https://www.staytapdin.com';
-// Phase 6.2: production remains off. A future approved change is required to enable live measurement.
-const analyticsMode = process.env.VERCEL_ENV === 'preview' ? 'preview' : 'off';
+// Phase 6.3: live measurement on approved production builds only; previews remain simulated.
+const analyticsMode = process.env.VERCEL_ENV === 'production' ? 'live' : process.env.VERCEL_ENV === 'preview' ? 'preview' : 'off';
 fs.rmSync(dist, {recursive:true, force:true});
 fs.mkdirSync(dist, {recursive:true});
 for (const name of ['styles.css','app.js','analytics.js','assets','tapd-social-preview.jpg','tapd-social-preview-v2.jpg','google1b4f115fa1ea209a.html']) {
@@ -81,4 +81,5 @@ for (const [id,[route,title,description]] of Object.entries(pages)) {
 }
 fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.entries(pages).filter(([id])=>!draftIds.has(id)).map(([, [route]])=>'  <url><loc>'+origin+route+'</loc></url>').join('\n')+'\n</urlset>\n');
 fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
+if (analyticsMode==='preview') fs.copyFileSync(path.join(__dirname,'qa-consent.html'),path.join(dist,'qa-consent.html'));
 console.log('Prerendered '+Object.keys(pages).length+' pages; generated sitemap.xml and robots.txt.');
