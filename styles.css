@@ -537,9 +537,9 @@ body{font-size:var(--type-body);line-height:1.55}
 .page > .page-intro[data-hero-theme] {
  --hero-photo:url("/assets/photos/interior-hero-faq.webp");
  background-color:#17181a;
- background-image:linear-gradient(90deg,#17181ad9 0%,#17181ab3 27%,#17181a55 48%,#17181a00 76%),var(--hero-photo);
+ background-image:linear-gradient(90deg,#17181af2 0%,#17181ad9 32%,#17181ac7 48%,#17181a65 61%,#17181a0a 82%),var(--hero-photo);
  background-size:cover;
- background-position:right center;
+ background-position:72% center;
  background-repeat:no-repeat;
 }
 .page > .page-intro[data-hero-theme="training"] {--hero-photo:url("/assets/photos/interior-hero-training.webp")}
@@ -560,5 +560,14 @@ body{font-size:var(--type-body);line-height:1.55}
   background-image:linear-gradient(90deg,#17181af2 0%,#17181ad9 48%,#17181a9e 100%),var(--hero-photo);
   background-size:cover;
   background-position:76% center;
+ }
+}
+@media(min-width:680px){
+ .page > .page-intro[data-hero-theme="instructor"] {background-position:right 8%}
+ .page > .page-intro[data-hero-theme="faq"],
+ .page > .page-intro[data-hero-theme="storageguide"],
+ .page > .page-intro[data-hero-theme="familyguide"],
+ .page > .page-intro[data-hero-theme="responsibilityguide"] {
+  background-image:linear-gradient(90deg,#17181af2 0%,#17181ae0 46%,#17181acb 63%,#17181a9e 75%,#17181a15 94%),var(--hero-photo);
  }
 }
