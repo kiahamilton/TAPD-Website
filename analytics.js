@@ -11,6 +11,8 @@
   const routes = new Set(['/', '/firearms-training','/illinois-foid-concealed-carry','/range-experiences','/private-events','/gallery','/privacy-policy','/knowledge-center','/knowledge-center/safe-storage','/knowledge-center/family-safety','/knowledge-center/responsible-ownership','/uscca-resources','/firearm-safety','/frequently-asked-questions','/about-the-instructor','/contact']);
   const page = routes.has(location.pathname.replace(/\/$/,'') || '/') ? (location.pathname.replace(/\/$/,'') || '/') : '/';
   let choice = null, loaded = false, logged = [], openedFromSettings = false;
+  // Avoid collecting arbitrary URL parameters or fragments even if a tag defaults to the browser URL.
+  const cleanUrl = !location.search && !location.hash;
   try { choice = localStorage.getItem(key); } catch {}
   if (choice !== 'allow' && choice !== 'decline') choice = null;
   const origin = 'https://www.staytapdin.com';
@@ -24,7 +26,7 @@
     return '';
   }
   function loadTag() {
-    if (!live || choice !== 'allow' || loaded) return;
+    if (!live || !cleanUrl || choice !== 'allow' || loaded) return;
     loaded = true;
     window['ga-disable-' + measurement] = false;
     window.dataLayer = window.dataLayer || [];
@@ -32,7 +34,8 @@
     window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js', new Date());
-    window.gtag('config',measurement,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:origin+page,page_referrer:referral(),page_title:'TAP’D IN'});
+    window.gtag('set',{page_location:origin+page,page_referrer:referral(),page_title:document.title});
+    window.gtag('config',measurement,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:origin+page,page_referrer:referral(),page_title:document.title});
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
@@ -48,8 +51,10 @@
       updateReport();
       return;
     }
+    // The Google tag sends one standard page_view on initialization. Do not emit a duplicate manual view.
+    if (!cleanUrl) return;
     loadTag();
-    window.gtag?.('event',name,params);
+    if(name !== 'page_view') window.gtag?.('event',name,params);
   }
   function clearCookies() {
     for (const item of document.cookie.split(';')) {
