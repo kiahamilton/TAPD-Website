@@ -268,9 +268,9 @@
  /* Training: retain the classroom board and instructor. */
  .editorial-photo img[src$="tapd-hero-v40-01.webp"]{object-position:100% 50%}
  /* Private events: keep the foreground and face in frame. */
- .editorial-photo img[src$="tapd-hero-v50-02.png"]{object-position:78% 50%}
+ .editorial-photo img[src$="tapd-hero-v50-02-ringfree.webp"]{object-position:78% 50%}
  /* Skill development: prioritize the instructor and preserve the source height. */
- .editorial-photo img[src$="tapd-hero-v52-03.png"]{object-position:100% 50%}
+ .editorial-photo img[src$="tapd-hero-v52-03-ringfree.webp"]{object-position:100% 50%}
  /* Range experiences: preserve the warm background and instructor. */
  .editorial-photo img[src$="tapd-hero-v51-04.png"]{object-position:100% 50%}
 }
