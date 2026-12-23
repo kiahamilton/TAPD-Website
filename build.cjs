@@ -79,3 +79,5 @@ for (const [id,[route,title,description]] of Object.entries(pages)) {
 fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.entries(pages).filter(([id])=>!draftIds.has(id)).map(([, [route]])=>'  <url><loc>'+origin+route+'</loc></url>').join('\n')+'\n</urlset>\n');
 fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 console.log('Prerendered '+Object.keys(pages).length+' pages; generated sitemap.xml and robots.txt.');
+
+fs.copyFileSync(path.join(__dirname,'qa-responsive.html'),path.join(dist,'qa-responsive.html'));
